@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources — Children's Grief Centre</title>
+<meta name="description" content="Free downloadable resources on childhood bereavement, grief activities, separation, and policies from the Children's Grief Centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --sage: #8e0098;
+  --sage-light: #c36bcb;
+  --sage-pale: #f5e6f7;
+  --sage-deep: #5c0063;
+  --sage-xdeep: #150018;
+  --gold: #b5008f;
+  --gold-pale: #fde8f4;
+  --gold-deep: #7a0060;
+  --cream: #fdf8ff;
+  --charcoal: #1e0e22;
+  --mid: #6b4d72;
+  --soft: #a882b0;
+  --border: rgba(142,0,152,0.12);
+  --r: 16px;
+  --sh: 0 4px 32px rgba(142,0,152,0.09);
+  --sh-lg: 0 12px 48px rgba(142,0,152,0.16);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--charcoal); line-height: 1.6; overflow-x: hidden; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(253,248,255,0.95); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 68px; transition: box-shadow .3s; }
+nav.scrolled { box-shadow: var(--sh); }
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-mark { width: 38px; height: 38px; background: var(--sage); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; }
+.nav-logo strong { font-size: 14px; font-weight: 700; color: var(--sage-deep); display: block; line-height: 1.2; }
+.nav-logo span { font-size: 11px; color: var(--soft); }
+.nav-links { display: flex; gap: 2px; list-style: none; align-items: center; }
+.nav-links a { padding: 7px 13px; font-size: 13.5px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 8px; transition: background .2s, color .2s; }
+.nav-links a:hover { background: var(--sage-pale); color: var(--sage-deep); }
+.nav-links a.active { color: var(--sage-deep); font-weight: 700; }
+.nav-cta { background: var(--sage) !important; color: white !important; border-radius: 24px !important; }
+.nav-cta:hover { background: var(--sage-deep) !important; }
+.nav-donate { background: var(--gold) !important; color: white !important; border-radius: 24px !important; margin-left: 4px; }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 50px; font-size: 14.5px; font-weight: 600; text-decoration: none; transition: all .22s; cursor: pointer; border: none; font-family: 'Nunito', sans-serif; }
+.btn-primary { background: var(--sage); color: white; box-shadow: 0 4px 18px rgba(142,0,152,0.35); }
+.btn-primary:hover { background: var(--sage-deep); transform: translateY(-2px); }
+.btn-white { background: white; color: var(--sage); font-weight: 700; }
+.btn-white:hover { background: var(--sage-pale); transform: translateY(-2px); }
+.btn-white-ol { background: transparent; color: white; border: 2px solid rgba(255,255,255,.45); }
+.btn-white-ol:hover { background: rgba(255,255,255,.1); border-color: white; }
+
+/* PAGE HERO */
+.page-hero {
+  padding: 110px 5% 64px;
+  background: linear-gradient(135deg, var(--sage-xdeep) 0%, var(--sage-deep) 100%);
+  position: relative; overflow: hidden;
+}
+.page-hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 420px; height: 420px; border-radius: 50%; background: rgba(195,107,203,0.12); pointer-events: none; }
+.page-hero::after { content: ''; position: absolute; bottom: -60px; left: 8%; width: 240px; height: 240px; border-radius: 50%; background: rgba(142,0,152,0.1); pointer-events: none; }
+.breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; position: relative; z-index: 1; }
+.breadcrumb a { color: rgba(255,255,255,.5); text-decoration: none; font-size: 12.5px; transition: color .2s; }
+.breadcrumb a:hover { color: var(--sage-light); }
+.breadcrumb span { color: rgba(255,255,255,.28); font-size: 11px; }
+.breadcrumb-cur { color: rgba(255,255,255,.75); font-size: 12.5px; }
+.page-hero-inner { position: relative; z-index: 1; max-width: 680px; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(195,107,203,0.18); border: 1px solid rgba(195,107,203,0.35); color: var(--sage-light); font-size: 11px; font-weight: 700; padding: 5px 13px; border-radius: 24px; margin-bottom: 18px; letter-spacing: .07em; text-transform: uppercase; }
+.hero-badge span { width: 6px; height: 6px; background: var(--sage-light); border-radius: 50%; }
+.page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3.8vw, 2.9rem); color: white; line-height: 1.2; margin-bottom: 16px; }
+.page-hero h1 em { color: var(--sage-light); font-style: italic; }
+.page-hero p { font-size: .97rem; color: rgba(255,255,255,.72); max-width: 520px; line-height: 1.8; font-weight: 300; margin-bottom: 28px; }
+.hero-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-pill { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,.82); font-size: 12px; font-weight: 500; padding: 6px 13px; border-radius: 20px; }
+
+/* STICKY CATEGORY NAV */
+.cat-nav { background: white; border-bottom: 1px solid var(--border); position: sticky; top: 68px; z-index: 90; box-shadow: var(--sh); overflow-x: auto; }
+.cat-nav-inner { display: flex; gap: 0; padding: 0 5%; min-width: max-content; }
+.cat-tab { display: flex; align-items: center; gap: 7px; padding: 16px 18px; font-size: 13px; font-weight: 600; color: var(--soft); text-decoration: none; border-bottom: 3px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap; cursor: pointer; background: none; border-left: none; border-right: none; border-top: none; font-family: 'Nunito', sans-serif; }
+.cat-tab:hover { color: var(--sage-deep); border-bottom-color: var(--sage-light); }
+.cat-tab.active { color: var(--sage-deep); border-bottom-color: var(--sage); }
+.cat-tab .tab-emoji { font-size: 15px; }
+
+/* MAIN LAYOUT */
+.page-body { padding: 56px 5% 80px; max-width: 1180px; margin: 0 auto; }
+
+/* SECTION HEADINGS */
+.res-section { margin-bottom: 64px; scroll-margin-top: 130px; }
+.res-section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; }
+.res-section-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; background: var(--sage-pale); flex-shrink: 0; }
+.res-section-icon.gold { background: var(--gold-pale); }
+.res-section-head h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--charcoal); }
+.res-section-head p { font-size: 12.5px; color: var(--soft); margin-top: 2px; }
+.res-count { margin-left: auto; background: var(--sage-pale); color: var(--sage-deep); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; flex-shrink: 0; }
+
+/* RESOURCE GRID */
+.res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.res-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+
+/* RESOURCE CARD */
+.res-card { background: white; border-radius: 14px; padding: 22px 24px; box-shadow: var(--sh); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; transition: all .25s; text-decoration: none; color: inherit; position: relative; overflow: hidden; }
+.res-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--sage), var(--sage-light)); opacity: 0; transition: opacity .25s; }
+.res-card:hover { transform: translateY(-3px); box-shadow: var(--sh-lg); border-color: var(--sage-light); }
+.res-card:hover::before { opacity: 1; }
+.res-card.featured { border-color: var(--sage-light); background: linear-gradient(135deg, var(--sage-pale) 0%, white 60%); }
+.res-card.featured::before { opacity: 1; background: linear-gradient(90deg, var(--sage), var(--gold)); }
+.res-card-top { display: flex; align-items: flex-start; gap: 12px; }
+.res-type-badge { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 9px; font-size: 16px; flex-shrink: 0; }
+.res-type-badge.pdf { background: #fde8e8; }
+.res-type-badge.download { background: #e8f0fe; }
+.res-type-badge.link { background: #e8faf0; }
+.res-type-badge.activity { background: var(--gold-pale); }
+.res-type-badge.toolkit { background: var(--sage-pale); }
+.res-card-meta { flex: 1; min-width: 0; }
+.res-card-title { font-family: 'Playfair Display', serif; font-size: .97rem; color: var(--charcoal); line-height: 1.35; margin-bottom: 3px; }
+.res-card-date { font-size: 10.5px; color: var(--soft); }
+.res-card-body { font-size: 12.5px; color: var(--mid); line-height: 1.65; flex: 1; }
+.res-card-action { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--sage); text-decoration: none; margin-top: auto; padding-top: 4px; transition: gap .2s; }
+.res-card-action:hover { gap: 9px; }
+.res-card-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 8px; margin-bottom: 4px; }
+.res-card-tag.pdf-tag { background: #fde8e8; color: #c0392b; }
+.res-card-tag.link-tag { background: #e8faf0; color: #1e7a4a; }
+.res-card-tag.activity-tag { background: var(--gold-pale); color: var(--gold-deep); }
+.res-card-tag.toolkit-tag { background: var(--sage-pale); color: var(--sage-deep); }
+.res-card-tag.doc-tag { background: #e8f0fe; color: #2a56c6; }
+
+/* FEATURED TOOLKIT CARD */
+.toolkit-card { background: linear-gradient(135deg, var(--sage) 0%, var(--sage-deep) 100%); border-radius: 20px; padding: 36px 40px; color: white; display: flex; align-items: center; gap: 40px; margin-bottom: 28px; position: relative; overflow: hidden; }
+.toolkit-card::after { content: ''; position: absolute; bottom: -40px; right: -40px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.07); }
+.toolkit-icon { font-size: 56px; flex-shrink: 0; }
+.toolkit-content h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 8px; }
+.toolkit-content p { font-size: 14px; color: rgba(255,255,255,.8); line-height: 1.7; margin-bottom: 20px; max-width: 480px; }
+.toolkit-btn { display: inline-flex; align-items: center; gap: 8px; background: white; color: var(--sage-deep); padding: 11px 22px; border-radius: 50px; font-size: 14px; font-weight: 700; text-decoration: none; transition: all .2s; }
+.toolkit-btn:hover { background: var(--sage-pale); transform: translateY(-1px); }
+
+/* CTA BANNER */
+.cta { background: var(--sage); padding: 64px 5%; text-align: center; position: relative; overflow: hidden; }
+.cta::before { content: ''; position: absolute; top: -50px; left: -50px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,255,255,.06); }
+.cta h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem,2.8vw,2.2rem); color: white; margin-bottom: 12px; position: relative; }
+.cta p { font-size: .95rem; color: rgba(255,255,255,.85); max-width: 500px; margin: 0 auto 28px; line-height: 1.7; position: relative; }
+.cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+/* FOOTER */
+footer { background: var(--sage-xdeep); color: rgba(255,255,255,.55); padding: 48px 5% 24px; }
+.footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+.f-brand p { font-size: 12.5px; line-height: 1.7; margin: 14px 0 16px; }
+.f-brand a { color: var(--sage-light); text-decoration: none; }
+.f-col h5 { font-size: 11px; font-weight: 700; color: white; margin-bottom: 14px; letter-spacing: .06em; text-transform: uppercase; }
+.f-col ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.f-col a { color: rgba(255,255,255,.45); text-decoration: none; font-size: 12.5px; transition: color .2s; }
+.f-col a:hover { color: var(--sage-light); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-top: 20px; display: flex; justify-content: space-between; font-size: 11.5px; flex-wrap: wrap; gap: 8px; }
+
+/* COLLAPSIBLE SECTIONS */
+.res-section-head:hover { background: var(--sage-pale); border-radius: 12px; margin: -8px; padding: 8px; }
+.collapse-chevron { margin-left: auto; margin-right: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--sage-pale); display: flex; align-items: center; justify-content: center; transition: transform .3s, background .2s; flex-shrink: 0; }
+.collapse-chevron svg { width: 14px; height: 14px; stroke: var(--sage-deep); transition: transform .3s; }
+.res-section.collapsed .collapse-chevron svg { transform: rotate(-90deg); }
+.res-section-body { overflow: hidden; transition: max-height .5s cubic-bezier(0.4,0,0.2,1), opacity .3s; max-height: 6000px; opacity: 1; }
+.res-section.collapsed .res-section-body { max-height: 0; opacity: 0; pointer-events: none; }
+.res-section-head:hover .collapse-chevron { background: rgba(142,0,152,0.18); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.res-section { animation: fadeUp .5s ease both; }
+
+@media (max-width: 960px) { .res-grid { grid-template-columns: repeat(2,1fr); } .toolkit-card { flex-direction: column; gap: 20px; padding: 28px; } }
+@media (max-width: 640px) { .res-grid, .res-grid.two-col { grid-template-columns: 1fr; } .footer-inner { grid-template-columns: 1fr 1fr; } .nav-links { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="cgc-v2-fixed.html" class="nav-logo" style="display:flex;align-items:center;gap:4px;text-decoration:none;">
+    <img src="Logo.jpg" alt="Children's Grief Centre" style="height:52px;width:auto;object-fit:contain;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="cgc-v2-fixed.html#support">Get Support</a></li>
+    <li><a href="cgc-v2-fixed.html#news">News</a></li>
+    <li><a href="cgc-v2-fixed.html#testimonials">Stories</a></li>
+    <li><a href="cgc-resources.html" class="active">Resources</a></li>
+    <li><a href="cgc-v2-fixed.html#contact" class="nav-cta">Contact Us</a></li>
+    <li><a href="https://www.childrensgriefcentre.ie/get-involved/donate-online/" class="nav-donate" target="_blank">Donate</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="breadcrumb">
+    <a href="cgc-v2-fixed.html">Home</a>
+    <span>›</span>
+    <span class="breadcrumb-cur">Resources</span>
+  </div>
+  <div class="page-hero-inner">
+    <div class="hero-badge"><span></span>Free to Download · For Families &amp; Professionals</div>
+    <h1>Resources &amp; <em>Downloads</em></h1>
+    <p>Practical tools, guides and activities to help children, families and professionals navigate grief, bereavement, and separation — all freely available to download.</p>
+    <div class="hero-pills">
+      <div class="hero-pill">📥 Free Downloads</div>
+      <div class="hero-pill">🎨 Grief Activities</div>
+      <div class="hero-pill">📋 Policies &amp; Reports</div>
+      <div class="hero-pill">🏫 For Professionals</div>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY CATEGORY NAV -->
+<nav class="cat-nav" aria-label="Resource categories">
+  <div class="cat-nav-inner">
+    <button class="cat-tab active" onclick="goToSection('toolkit')" data-section="toolkit"><span class="tab-emoji">📚</span> Bereavement Toolkit</button>
+    <button class="cat-tab" onclick="goToSection('activities')" data-section="activities"><span class="tab-emoji">🎨</span> Grief Activities</button>
+    <button class="cat-tab" onclick="goToSection('bereavement')" data-section="bereavement"><span class="tab-emoji">🕊️</span> Bereavement</button>
+    <button class="cat-tab" onclick="goToSection('separation')" data-section="separation"><span class="tab-emoji">💛</span> Separation</button>
+    <button class="cat-tab" onclick="goToSection('policies')" data-section="policies"><span class="tab-emoji">📋</span> Policies</button>
+    <button class="cat-tab" onclick="goToSection('reports')" data-section="reports"><span class="tab-emoji">📊</span> Reports &amp; Accounts</button>
+  </div>
+</nav>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- TOOLKIT (featured) -->
+  <div class="res-section" id="toolkit">
+    <div class="res-section-head" onclick="toggleSection('toolkit')">
+      <div class="res-section-icon">📚</div>
+      <div>
+        <h2>Bereavement Toolkit</h2>
+        <p>Our flagship resource for primary school teachers</p>
+      </div>
+      <span class="res-count">1 resource</span>
+      <div class="collapse-chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="res-section-body">
+    <div class="toolkit-card">
+      <div class="toolkit-icon">📚</div>
+      <div class="toolkit-content">
+        <h3>'About Death' Toolkit</h3>
+        <p>A comprehensive toolkit on Grief and Loss for primary school teachers, designed to help support children and young people affected by loss through death. Packed with activities, workbooks and guided exercises.</p>
+        <a href="https://buy.stripe.com/fZeeVN9e0eovcyAbIQ" class="toolkit-btn" target="_blank">
+          Purchase Toolkit →
+        </a>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- GRIEF ACTIVITIES -->
+  <div class="res-section" id="activities">
+    <div class="res-section-head" onclick="toggleSection('activities')">
+      <div class="res-section-icon gold">🎨</div>
+      <div>
+        <h2>Grief Activities</h2>
+        <p>Practical exercises to help children process and express their feelings</p>
+      </div>
+      <span class="res-count">5 resources</span>
+      <div class="collapse-chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="res-section-body">
+    <div class="res-grid">
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2021/11/166498933_3600623520064170_8440300917595920862_n.jpg" class="res-card featured" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge activity">🫙</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag activity-tag">Activity</span>
+            <div class="res-card-title">Memory Jar</div>
+            <div class="res-card-date">Uploaded 18/11/2021</div>
+          </div>
+        </div>
+        <div class="res-card-body">Creating a Jar of Memories together is a great way to take dedicated time to remember the person who has died. Helps children who worry about forgetting their loved one.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2021/11/170753605_3628255677300954_2571506716769658298_n.jpg" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge activity">📦</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag activity-tag">Activity</span>
+            <div class="res-card-title">Memory Box</div>
+            <div class="res-card-date">Uploaded 18/11/2021</div>
+          </div>
+        </div>
+        <div class="res-card-body">A special way to remember the person who has died. Ask your child to decorate it and fill it with their favourite things that remind them of their loved one.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2021/11/187718995_3750860921707095_1183133456882259166_n.png" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge activity">🌳</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag activity-tag">Activity</span>
+            <div class="res-card-title">Gratitude Tree</div>
+            <div class="res-card-date">Uploaded 18/11/2021</div>
+          </div>
+        </div>
+        <div class="res-card-body">Empowers your child to list all the things and people they are grateful for — a reminder of all the good things that still remain.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2021/11/199732232_3810299939096526_4981663604157767734_n.png" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge activity">📔</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag activity-tag">Activity</span>
+            <div class="res-card-title">Journal</div>
+            <div class="res-card-date">Uploaded 18/11/2021</div>
+          </div>
+        </div>
+        <div class="res-card-body">Journalling is a great way for your child to put their thoughts and feelings on paper. Keeping a journal allows children to creatively express themselves through drawing or writing.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2021/11/176143514_3665194876940367_3249951410063497050_n.jpg" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge activity">🌱</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag activity-tag">Activity</span>
+            <div class="res-card-title">Plant a Tree / Flower</div>
+            <div class="res-card-date">Uploaded 18/11/2021</div>
+          </div>
+        </div>
+        <div class="res-card-body">Helps a child better understand and accept the transition from physical presence to memory. Allowing the child to plant and care for a living memorial creates a deeper connection.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+    </div>
+    </div>
+  </div>
+
+  <!-- BEREAVEMENT -->
+  <div class="res-section" id="bereavement">
+    <div class="res-section-head" onclick="toggleSection('bereavement')">
+      <div class="res-section-icon">🕊️</div>
+      <div>
+        <h2>Bereavement</h2>
+        <p>Fact sheets, guides and frameworks for understanding childhood grief</p>
+      </div>
+      <span class="res-count">9 resources</span>
+      <div class="collapse-chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="res-section-body">
+    <div class="res-grid">
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/02/ICBN-Childhood-Bereavement-Care-Pyramid.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">ICBN Bereavement Care Pyramid</div>
+            <div class="res-card-date">Uploaded 20/02/2025</div>
+          </div>
+        </div>
+        <div class="res-card-body">Irish Childhood Bereavement Network — Care Pyramid framework for supporting bereaved children.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/02/NACG_About_Childhood_Grief.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Understanding Childhood Bereavement</div>
+            <div class="res-card-date">Uploaded 01/12/2024</div>
+          </div>
+        </div>
+        <div class="res-card-body">National Alliance for Grieving Children — what children should understand about childhood bereavement.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/02/ICBN-Factsheet-Childrens-Grief.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Understanding Children's Grief</div>
+            <div class="res-card-date">Uploaded 20/04/2016</div>
+          </div>
+        </div>
+        <div class="res-card-body">The Irish Childhood Bereavement Network Fact Sheet on how children experience and process grief.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/02/ICBN-Factsheet-Explaining-cremation-to-children.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Explaining Cremation to Children</div>
+            <div class="res-card-date">Uploaded 20/04/2016</div>
+          </div>
+        </div>
+        <div class="res-card-body">Irish Childhood Bereavement Network Fact Sheet to help parents and carers explain cremation in an age-appropriate way.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/02/ICBN-Factsheet-Going-back-to-school4.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Going Back to School</div>
+            <div class="res-card-date">Uploaded 20/04/2016</div>
+          </div>
+        </div>
+        <div class="res-card-body">ICBN Fact Sheet supporting bereaved children returning to school — guidance for teachers and parents.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/02/ICBN-Factsheet-When-does-a-child-need-professional-help.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Sibling Loss</div>
+            <div class="res-card-date">Uploaded 20/04/2016</div>
+          </div>
+        </div>
+        <div class="res-card-body">ICBN Fact Sheet on sibling bereavement and when a child may need professional support.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/02/Grieving-for-the-Loss-of-your-Pet.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Grieving the Loss of Your Pet</div>
+            <div class="res-card-date">Uploaded 14/05/2021</div>
+          </div>
+        </div>
+        <div class="res-card-body">A guide to helping children process the grief that comes with losing a beloved pet.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/02/ICBN-Standards-2023.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">ICBN Standards for Supporting Bereaved Children</div>
+            <div class="res-card-date">Uploaded 25/09/2023</div>
+          </div>
+        </div>
+        <div class="res-card-body">ICBN sets out how to promote the child's voice in Irish society so their needs are recognised and supported when bereaved.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childhoodbereavement.ie/families/" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge link">🔗</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag link-tag">Website</span>
+            <div class="res-card-title">Families and Bereavement</div>
+            <div class="res-card-date">Uploaded 11/05/2020</div>
+          </div>
+        </div>
+        <div class="res-card-body">Advice from the Childhood Bereavement Network on how families can support a child during bereavement.</div>
+        <span class="res-card-action">Go to Website →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/02/Four-Tasks-of-Grief-Worden.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">William Worden — Tasks of Grief</div>
+            <div class="res-card-date">Uploaded 18/03/2025</div>
+          </div>
+        </div>
+        <div class="res-card-body">Four tasks that help us understand how people journey through grief, as outlined by renowned grief theorist William Worden.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+    </div>
+    </div>
+  </div>
+
+  <!-- SEPARATION -->
+  <div class="res-section" id="separation">
+    <div class="res-section-head" onclick="toggleSection('separation')">
+      <div class="res-section-icon">💛</div>
+      <div>
+        <h2>Separation</h2>
+        <p>Supporting children through family separation and divorce</p>
+      </div>
+      <span class="res-count">2 resources</span>
+      <div class="collapse-chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="res-section-body">
+    <div class="res-grid two-col">
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/02/Im-Stuck-In-The-Middle-2025.pdf" class="res-card featured" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">"I'm Stuck in the Middle"</div>
+            <div class="res-card-date">Uploaded 20/03/2025</div>
+          </div>
+        </div>
+        <div class="res-card-body">The Children's Grief Centre suggests how you can help your child through the process of separation or divorce to make it less difficult for everyone involved.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/02/Response-For-Seperated-Parent-from-Psychologist.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Psychologist Response for Separated Parent</div>
+            <div class="res-card-date">Uploaded 11/03/2026</div>
+          </div>
+        </div>
+        <div class="res-card-body">Professional guidance from a psychologist on supporting children and navigating co-parenting after separation.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+    </div>
+    </div>
+  </div>
+
+  <!-- POLICIES -->
+  <div class="res-section" id="policies">
+    <div class="res-section-head" onclick="toggleSection('policies')">
+      <div class="res-section-icon">📋</div>
+      <div>
+        <h2>Policies</h2>
+        <p>Governance, transparency and safeguarding documents</p>
+      </div>
+      <span class="res-count">5 resources</span>
+      <div class="collapse-chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="res-section-body">
+    <div class="res-grid">
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/Childrens-Grief-Centre-Donor-Charter-May-2018.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Donor Policy</div>
+            <div class="res-card-date">Uploaded 22/05/2018</div>
+          </div>
+        </div>
+        <div class="res-card-body">Our pledge to treat all donors with respect, honesty and openness. Full transparency so donors can have confidence in CGC.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/Privacy-Notice-1-1.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Privacy Statement</div>
+            <div class="res-card-date">Uploaded 06/07/2020</div>
+          </div>
+        </div>
+        <div class="res-card-body">The Children's Grief Centre is committed to protecting the privacy of users in compliance with the Data Protection Acts.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/Complaints-Whistleblowing-Procedures.docx" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge download">📝</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag doc-tag">DOCX</span>
+            <div class="res-card-title">Complaints &amp; Whistleblowing Procedures</div>
+            <div class="res-card-date">Uploaded 12/10/2020</div>
+          </div>
+        </div>
+        <div class="res-card-body">Voice your concerns early — the earlier a concern is expressed, the easier and sooner action can be taken.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/Child-Protection-Policy.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Child Safeguarding Statement</div>
+            <div class="res-card-date">Uploaded 12/10/2020</div>
+          </div>
+        </div>
+        <div class="res-card-body">Our Child Protection Policy to safeguard children, young people and their families on our premises and within our services.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/Guidlines-for-Fundraising-2024.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Guidelines for Fundraising</div>
+            <div class="res-card-date">Uploaded 11/03/2026</div>
+          </div>
+        </div>
+        <div class="res-card-body">Read our fundraising guidelines. Contact <span class="__cf_email__" data-cfemail="c3a5b6ada7b1a2aab0aaada483a0abaaafa7b1a6adb0a4b1aaa6a5a0a6adb7b1a6edaaa6">[email&#160;protected]</span> or (087) 457 8030 for further information.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+    </div>
+    </div>
+  </div>
+
+  <!-- REPORTS -->
+  <div class="res-section" id="reports">
+    <div class="res-section-head" onclick="toggleSection('reports')">
+      <div class="res-section-icon">📊</div>
+      <div>
+        <h2>Reports &amp; Accounts</h2>
+        <p>Annual reports, audited accounts and strategic plans</p>
+      </div>
+      <span class="res-count">12 resources</span>
+      <div class="collapse-chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+    <div class="res-section-body">
+    <div class="res-grid">
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/CGC-Survey-2018-24.pdf" class="res-card featured" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">CGC Survey 2018–2024</div>
+            <div class="res-card-date">Uploaded 21/01/2026</div>
+          </div>
+        </div>
+        <div class="res-card-body">Six years of impact data tracking how the Children's Grief Centre has supported families across the Mid-West.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/CGC-Statergy-2025-2030.pdf" class="res-card featured" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">CGC Strategic Plan 2025–2030</div>
+            <div class="res-card-date">Uploaded 21/01/2026</div>
+          </div>
+        </div>
+        <div class="res-card-body">Our five-year strategic vision for growing services and support for bereaved children across Ireland.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/CGC-Annual-Report-2024-FINAL.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Annual Report 2024</div>
+            <div class="res-card-date">Uploaded 18/12/2025</div>
+          </div>
+        </div>
+        <div class="res-card-body">Full annual report for the financial year 2024, including service statistics and impact summary.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/Audited-Accounts-2024.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Audited Accounts 2024</div>
+            <div class="res-card-date">Uploaded 17/12/2025</div>
+          </div>
+        </div>
+        <div class="res-card-body">Independently audited financial accounts for the year ended 31 December 2024.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/CGC-Annual-Report-2023.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Annual Report 2023</div>
+            <div class="res-card-date">Uploaded 17/04/2025</div>
+          </div>
+        </div>
+        <div class="res-card-body">Full annual report for 2023 covering services, community reach and financial overview.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/Audited-Accounts-2023.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Audited Accounts 2023</div>
+            <div class="res-card-date">Uploaded 01/10/2024</div>
+          </div>
+        </div>
+        <div class="res-card-body">Independently audited financial accounts for the year ended 31 December 2023.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/CGC-Annual-Report-2022.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Annual Report 2022</div>
+            <div class="res-card-date">Uploaded 07/11/2023</div>
+          </div>
+        </div>
+        <div class="res-card-body">Annual report for 2022.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/2022-Final-Draft-of-Accounts-signed_compressed-signed-by-auditors.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Audited Accounts 2022</div>
+            <div class="res-card-date">Uploaded 07/11/2023</div>
+          </div>
+        </div>
+        <div class="res-card-body">Signed and audited financial statements for the year ended 31 December 2022.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/CGC-Annual-Report-2021.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Annual Report 2021</div>
+            <div class="res-card-date">Uploaded 22/09/2022</div>
+          </div>
+        </div>
+        <div class="res-card-body">Annual report for 2021.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+      <a href="https://www.childrensgriefcentre.ie/wp-content/uploads/2019/01/ANNUAL-REPORT-2020-FINAL-8-Website.pdf" class="res-card" target="_blank">
+        <div class="res-card-top">
+          <div class="res-type-badge pdf">📄</div>
+          <div class="res-card-meta">
+            <span class="res-card-tag pdf-tag">PDF</span>
+            <div class="res-card-title">Annual Report 2020</div>
+            <div class="res-card-date">Uploaded 06/12/2021</div>
+          </div>
+        </div>
+        <div class="res-card-body">Annual report for 2020.</div>
+        <span class="res-card-action">Download now →</span>
+      </a>
+
+    </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <h2>Need support for your child?</h2>
+  <p>Our resources are here to help — but if your child needs one-to-one support, we're ready to listen. All our services are completely free.</p>
+  <div class="cta-btns">
+    <a href="tel:061224627" class="btn btn-white">📞 061 224 627</a>
+    <a href="cgc-apply-for-support.html" class="btn btn-white-ol">Apply for Support →</a>
+    <a href="https://www.childrensgriefcentre.ie/get-involved/donate-online/" class="btn btn-white-ol" target="_blank">Donate Online</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="f-brand">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="nav-mark">💜</div>
+        <div><strong style="color:white;font-size:14px;">Children's Grief Centre</strong><br><span style="font-size:11px;">Caring · Listening · Healing</span></div>
+      </div>
+      <p>Free, confidential support for children aged 4–18 affected by bereavement, separation or divorce. Serving Limerick, Clare, Tipperary and the Mid-West since 2009.</p>
+      <p style="font-size:12.5px;">📞 <a href="tel:061224627">061 224 627</a> · <a href="tel:0879851733">087 985 1733</a></p>
+      <p style="font-size:12.5px;">🕐 Mon–Fri: 9.30am–5.00pm</p>
+    </div>
+    <div class="f-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="cgc-apply-for-support.html">Apply for Support</a></li>
+        <li><a href="cgc-v2-fixed.html#support">Who We Help</a></li>
+        <li><a href="https://www.childrensgriefcentre.ie/contact-us/" target="_blank">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Professionals</h5>
+      <ul>
+        <li><a href="https://buy.stripe.com/fZeeVN9e0eovcyAbIQ" target="_blank">About Death Toolkit</a></li>
+        <li><a href="https://www.childrensgriefcentre.ie/services/" target="_blank">Teacher Programme</a></li>
+        <li><a href="cgc-resources.html">Resources</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Organisation</h5>
+      <ul>
+        <li><a href="https://www.childrensgriefcentre.ie/about-us/" target="_blank">About Us</a></li>
+        <li><a href="https://www.childrensgriefcentre.ie/get-involved/donate-online/" target="_blank">Donate</a></li>
+        <li><a href="https://www.childrensgriefcentre.ie/news/" target="_blank">News</a></li>
+        <li><a href="https://www.childrensgriefcentre.ie/privacy-policy/" target="_blank">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Children's Grief Centre. Charity No. CHY22832</span>
+    <span style="color:rgba(255,255,255,.25);">Registered Charity Number 20205877</span>
+  </div>
+</footer>
+
+<script>
+function toggleSection(id) {
+  var section = document.getElementById(id);
+  if (section) section.classList.toggle('collapsed');
+}
+
+function goToSection(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (el.classList.contains('collapsed')) toggleSection(id);
+  setTimeout(function() { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+}
+
+window.addEventListener('scroll', function() {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+var sectionIds = ['toolkit','activities','bereavement','separation','policies','reports'];
+window.addEventListener('scroll', function() {
+  var scrollY = window.scrollY + 160;
+  var current = sectionIds[0];
+  sectionIds.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && el.offsetTop <= scrollY) current = id;
+  });
+  document.querySelectorAll('.cat-tab').forEach(function(tab) {
+    tab.classList.toggle('active', tab.dataset.section === current);
+  });
+});
+</script>
+</body>
+</html>
